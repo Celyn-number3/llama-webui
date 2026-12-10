@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">本地模型控制台：在浏览器里起停 llama-server 并直接对话</title>
+  <desc id="heroDesc">左侧是项目名称与一句话说明，右侧是一个终端卡片，显示 python app.py 启动后模型就绪的日志，以及一条正在流式输出的对话。</desc>
+
+  <rect width="1200" height="420" rx="24" fill="#0b0e13"/>
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="23.5" fill="none" stroke="#1e2531"/>
+
+  <!-- 左侧：标识 -->
+  <g id="title-block">
+    <text x="64" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="2.4" fill="#5b8cff">LLAMA.CPP · 本地控制台</text>
+
+    <text x="62" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="62" font-weight="700" fill="#e7ebf2" letter-spacing="1">本地模型控制台</text>
+
+    <text x="64" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="23" fill="#a9b5c9">在网页上起停 llama-server，流式对话、会话留存、</text>
+    <text x="64" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="23" fill="#a9b5c9">文件沙箱都在同一个页面里，不碰命令行。</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">
+      <rect x="64" y="286" width="150" height="36" rx="18" fill="#151a21" stroke="#262d38"/>
+      <text x="139" y="310" text-anchor="middle" fill="#8b95a7">Python 标准库</text>
+
+      <rect x="226" y="286" width="86" height="36" rx="18" fill="#151a21" stroke="#262d38"/>
+      <text x="269" y="310" text-anchor="middle" fill="#8b95a7">Vite</text>
+
+      <rect x="324" y="286" width="150" height="36" rx="18" fill="#151a21" stroke="#262d38"/>
+      <text x="399" y="310" text-anchor="middle" fill="#8b95a7">SSE 流式</text>
+    </g>
+
+    <text x="64" y="366" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#5e6878">无需 Docker · 无需数据库 · 数据全在本机</text>
+  </g>
+
+  <!-- 右侧：终端卡片 -->
+  <g id="project-proof" transform="translate(716 74)">
+    <rect x="0.5" y="0.5" width="419" height="300" rx="14" fill="#151a21" stroke="#262d38"/>
+
+    <!-- 窗口栏 -->
+    <path d="M0 15a15 15 0 0 1 15-15h390a15 15 0 0 1 15 15v21H0z" fill="#1b212a"/>
+    <circle cx="20" cy="18" r="4.5" fill="#3d4553"/>
+    <circle cx="36" cy="18" r="4.5" fill="#3d4553"/>
+    <circle cx="52" cy="18" r="4.5" fill="#3d4553"/>
+    <text x="210" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#6b7789">127.0.0.1:8890</text>
+    <line x1="0" y1="36.5" x2="419" y2="36.5" stroke="#262d38"/>
+
+    <!-- 启动日志 -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">
+      <text x="22" y="72" fill="#5b8cff">›</text>
+      <text x="42" y="72" fill="#dbe3ef">python app.py</text>
+
+      <text x="22" y="106" fill="#6b7789">serving</text>
+      <text x="112" y="106" fill="#a9b5c9">:8890</text>
+
+      <text x="22" y="136" fill="#6b7789">model</text>
+      <text x="112" y="136" fill="#a9b5c9">Qwen3.6-27B · Q5_K_S</text>
+
+      <text x="22" y="166" fill="#6b7789">status</text>
+      <circle cx="119" cy="161" r="5" fill="#35c07f"/>
+      <text x="132" y="166" fill="#35c07f">ready · 6.6s</text>
+    </g>
+
+    <line x1="22" y1="188.5" x2="397" y2="188.5" stroke="#262d38"/>
+
+    <!-- 对话气泡 -->
+    <rect x="22" y="204" width="252" height="38" rx="10" fill="#1b2438" stroke="#2b3a58"/>
+    <text x="38" y="229" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="17" fill="#c9d4e6">写一个带注释的快排</text>
+
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="17" fill="#e7ebf2">
+      <text x="22" y="272">def quick_sort(a, lo, hi):</text>
+      <rect x="22" y="283" width="150" height="4" rx="2" fill="#2a3444"/>
+      <rect x="180" y="281" width="9" height="18" rx="2" fill="#5b8cff"/>
+    </g>
+  </g>
+</svg>

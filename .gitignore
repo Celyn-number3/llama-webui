@@ -1,0 +1,17 @@
+# 本地数据：对话记录、沙箱文件、系统提示词——绝对不要提交
+data/
+models.json
+
+# 依赖与构建产物
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 日志与临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

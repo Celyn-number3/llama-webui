@@ -1,0 +1,17 @@
+[
+  {
+    "id": "my-9b-q6",
+    "label": "MyModel-9B · Q6_K",
+    "model": "models/MyModel-9B.Q6_K.gguf",
+    "mmproj": "models/MyModel-9B.mmproj-f16.gguf",
+    "ctx": 131072,
+    "extra": ["--spec-type", "draft-mtp", "--spec-draft-n-max", "4", "--spec-draft-n-min", "1"]
+  },
+  {
+    "id": "qwen3-8b-q4",
+    "label": "Qwen3-8B · Q4_K_M",
+    "model": "models/Qwen3-8B-Q4_K_M.gguf",
+    "ctx": 32768,
+    "extra": []
+  }
+]

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地模型控制台</title>
+</head>
+<body>
+
+<header>
+  <button id="btnSide" class="iconbtn" title="展开/收起会话列表">☰</button>
+  <div class="brand">
+    <div class="logo"></div>
+    <div>本地模型控制台<small>llama.cpp · OpenAI 兼容</small></div>
+  </div>
+
+  <select id="modelSel" title="选择模型"></select>
+  <div class="ctxwrap">
+    <span>上下文</span>
+    <input id="ctxInput" type="number" min="2048" max="262144" step="1024" value="131072">
+  </div>
+
+  <button id="btnStart" class="primary">启动模型</button>
+  <button id="btnStop" class="danger" disabled>停止</button>
+
+  <div class="spacer"></div>
+  <div class="pill" id="pill"><span class="dot"></span><span id="pillText">未启动</span></div>
+  <button id="btnSet" class="iconbtn" title="设置">⚙</button>
+  <button id="btnSb" title="沙箱文件夹">📁 沙箱<span class="badge" id="sbCount">0</span></button>
+  <button id="btnLog">日志</button>
+</header>
+
+<div class="workspace">
+<aside id="sidebar">
+  <div class="side-head">
+    <button id="btnNew">＋ 新对话</button>
+  </div>
+  <div class="sess-list" id="sessList"></div>
+  <div class="side-foot"><span id="sideFoot">暂无记录</span></div>
+</aside>
+<div class="chatcol">
+<main id="main">
+  <div class="stream" id="stream">
+    <div class="empty" id="empty">
+      <h2>选择模型，点「启动模型」开始</h2>
+      <p>启动后在这里直接对话，支持流式输出与思考过程折叠。</p>
+      <p>也可以用 OpenAI SDK 连 <code style="color:#9fb4dd">http://127.0.0.1:8888/v1</code></p>
+      <div class="chips">
+        <div class="chip" data-q="用一句话介绍你自己">用一句话介绍你自己</div>
+        <div class="chip" data-q="9.11 和 9.8 哪个大？说明理由。">9.11 vs 9.8</div>
+        <div class="chip" data-q="写一个 Python 快速排序，带注释。">写个快速排序</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="composer">
+    <textarea id="input" rows="1" placeholder="输入消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+    <div class="tools">
+      <button id="btnSend" class="primary">发送</button>
+    </div>
+  </div>
+  <div class="hint" id="hint">Enter 发送 · Shift+Enter 换行</div>
+</footer>
+</div><!-- /chatcol -->
+</div><!-- /workspace -->
+
+<div class="drawer" id="drawer">
+  <div class="bar">
+    <span>llama-server 日志</span>
+    <span id="logCount" style="color:#4d5666"></span>
+    <div class="spacer"></div>
+    <button id="btnLogClose" style="padding:3px 10px;font-size:12px">收起</button>
+  </div>
+  <pre id="logBox"></pre>
+</div>
+
+<aside class="sbpanel" id="sbPanel">
+  <div class="sb-head">
+    <span class="sb-title">📁 沙箱</span>
+    <span class="sb-path" id="sbPath" title=""></span>
+    <div class="spacer"></div>
+    <button id="sbOpenDir" title="在资源管理器中打开">打开目录</button>
+    <button id="sbClose" title="关闭">×</button>
+  </div>
+  <div class="sb-tools">
+    <button id="sbUpload">上传</button>
+    <button id="sbNewFile">新建文件</button>
+    <button id="sbRefresh">刷新</button>
+    <div class="spacer"></div>
+    <span class="sb-stat" id="sbStat"></span>
+  </div>
+  <div class="sb-list" id="sbList"></div>
+  <div class="sb-view" id="sbView">
+    <div class="sb-viewbar">
+      <button id="sbBack">← 返回</button>
+      <span class="sb-vname" id="sbVName"></span>
+      <div class="spacer"></div>
+      <button id="sbVHtml" style="display:none">渲染预览</button>
+      <button id="sbRun" class="primary" style="display:none">运行</button>
+      <button id="sbVdl">下载</button>
+      <button id="sbVdel" class="danger">删除</button>
+    </div>
+    <div class="sb-vbody" id="sbVBody"></div>
+    <div class="sb-out" id="sbOut">
+      <div class="sb-outbar">
+        <span id="sbOutInfo"></span>
+        <div class="spacer"></div>
+        <span class="sb-warn">以本机用户身份运行 · 非隔离</span>
+        <button id="sbOutClose">收起</button>
+      </div>
+      <pre id="sbOutText"></pre>
+    </div>
+  </div>
+  <div class="sb-foot">提示：让模型用 <code>```file:名字</code> 代码块输出，内容会自动存进沙箱</div>
+</aside>
+<input type="file" id="sbFile" multiple hidden>
+
+<div class="modal" id="setModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span>设置</span>
+      <div class="spacer"></div>
+      <button id="setClose" class="iconbtn">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="set-label">
+        系统提示词
+        <span class="set-hint">每次发消息都会作为 <code>system</code> 消息放在最前面；留空则不发送</span>
+      </div>
+      <textarea id="setPrompt" rows="9" spellcheck="false"
+        placeholder="例如：你是一个严谨的中文技术助手。先给结论再解释原因，代码要能直接运行并带注释。"></textarea>
+      <div class="set-presets">
+        <span class="set-ptitle">快速填入</span>
+        <button data-p="你是一个严谨的中文技术助手。回答先给结论，再解释原因；代码必须能直接运行，关键处加注释。不确定的地方直接说明，不要编造。">中文技术助手</button>
+        <button data-p="回答尽量简短，控制在三句话以内，不要复述我的问题。">极简回答</button>
+        <button data-p="你是资深软件工程师。给出的代码要完整可运行，注明依赖；涉及文件时给出完整路径和内容。">代码专家</button>
+        <button data-p="你是一个严谨的分析者。先列出已知条件和假设，再推导结论，最后指出不确定性。">严谨分析</button>
+        <button data-p="">清空</button>
+      </div>
+      <label class="set-toggle">
+        <input type="checkbox" id="setEnabled">
+        <span>启用（取消勾选则临时不发系统提示词）</span>
+      </label>
+      <div class="set-row">
+        <label class="set-field">
+          <span>单次回答上限</span>
+          <div class="set-num"><input type="number" id="setMaxTokens" min="0" max="131072" step="1024"><em>tokens</em></div>
+          <small>含思考过程。0 = 不限（到上下文用尽）；默认 16384。</small>
+        </label>
+        <label class="set-field">
+          <span>思考预算</span>
+          <div class="set-num"><input type="number" id="setReason" min="-1" max="32768" step="256"><em>tokens</em></div>
+          <small>-1 不限；0 不思考；N 到量强制收尾进入正文。</small>
+        </label>
+      </div>
+      <div class="set-version">
+        <span id="verText" class="set-version-txt">前端版本 —</span>
+        <button id="verCheck">检查更新</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="set-status" id="setStatus"></span>
+      <div class="spacer"></div>
+      <button id="setCancel">取消</button>
+      <button id="setSave" class="primary">保存</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="flowTitle flowDesc">
+  <title id="flowTitle">请求路径：浏览器经 app.py 转发到 llama-server，会话与文件写入本地 data 目录</title>
+  <desc id="flowDesc">四个方框从左到右依次是浏览器、app.py 的 8890 端口、llama-server 的 8888 端口和 gguf 权重文件，箭头标注 SSE、HTTP 和加载。底部一条横带表示 app.py 把会话、沙箱和设置写进 data 目录。</desc>
+
+  <rect width="1200" height="380" rx="24" fill="#0b0e13"/>
+  <rect x="0.5" y="0.5" width="1199" height="379" rx="23.5" fill="none" stroke="#1e2531"/>
+
+  <text x="72" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="2" fill="#5b8cff">一次对话的路径</text>
+
+  <!-- 节点 -->
+  <g id="nodes">
+    <rect x="72" y="80" width="210" height="128" rx="14" fill="#151a21" stroke="#262d38"/>
+    <text x="96" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="23" font-weight="600" fill="#e7ebf2">浏览器</text>
+    <text x="96" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="17" fill="#8b95a7">对话 · 会话 · 沙箱</text>
+
+    <rect x="354" y="80" width="210" height="128" rx="14" fill="#151a21" stroke="#2f4a80"/>
+    <text x="378" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="600" fill="#9db8ff">app.py</text>
+    <text x="378" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#8b95a7">:8890 · 标准库</text>
+
+    <rect x="636" y="80" width="210" height="128" rx="14" fill="#151a21" stroke="#262d38"/>
+    <text x="660" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="600" fill="#e7ebf2">llama-server</text>
+    <text x="660" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#8b95a7">:8888 · 推理</text>
+    <text x="660" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="16" fill="#5e6878">OpenAI 兼容 /v1</text>
+
+    <rect x="918" y="80" width="210" height="128" rx="14" fill="#151a21" stroke="#262d38"/>
+    <text x="942" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="600" fill="#e7ebf2">.gguf</text>
+    <text x="942" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="17" fill="#8b95a7">量化权重</text>
+  </g>
+
+  <!-- 箭头 -->
+  <g stroke="#3a4658" stroke-width="1.5" fill="none">
+    <path d="M282 144h56" stroke-dasharray="5 4"/>
+    <path d="M564 144h56"/>
+    <path d="M846 144h56" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="#3a4658">
+    <path d="M338 140l8 4-8 4z"/>
+    <path d="M620 140l8 4-8 4z"/>
+    <path d="M902 140l8 4-8 4z"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#6b7789" text-anchor="middle">
+    <text x="310" y="132">SSE</text>
+    <text x="592" y="132">HTTP</text>
+    <text x="874" y="132">加载</text>
+  </g>
+
+  <!-- 落盘 -->
+  <g id="storage">
+    <rect x="72" y="248" width="1056" height="80" rx="14" fill="#11161d" stroke="#262d38"/>
+    <text x="96" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="18" fill="#8b95a7">写在本机</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">
+      <rect x="200" y="270" width="248" height="36" rx="8" fill="#151a21" stroke="#262d38"/>
+      <text x="216" y="293" fill="#a9b5c9">data/sessions/*.json</text>
+
+      <rect x="464" y="270" width="300" height="36" rx="8" fill="#151a21" stroke="#262d38"/>
+      <text x="480" y="293" fill="#a9b5c9">data/sandboxes/&lt;id&gt;/</text>
+
+      <rect x="780" y="270" width="236" height="36" rx="8" fill="#151a21" stroke="#262d38"/>
+      <text x="796" y="293" fill="#a9b5c9">data/settings.json</text>
+    </g>
+  </g>
+</svg>
