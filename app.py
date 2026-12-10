@@ -449,6 +449,43 @@ def frontend_version():
         return {"mode": "dist", "hash": "", "built_at": 0, "files": []}
 
 
+# ---------------- 路径信息（设置面板里展示） ----------------
+def paths_payload():
+    return {
+        "server": EXE,
+        "server_exists": os.path.isfile(EXE),
+        "models_dir": LLM,
+        "models_json": MODELS_FILE,
+        "models_json_exists": os.path.isfile(MODELS_FILE),
+        "data_dir": DATA_DIR,
+        "model_count": len(MODELS),
+    }
+
+
+def open_dir(target):
+    """在资源管理器里打开某个目录，返回打开的路径。"""
+    table = {
+        "models": LLM,
+        "server": os.path.dirname(EXE) or LLM,
+        "data": DATA_DIR,
+    }
+    path = table.get(target)
+    if not path:
+        return None
+    try:
+        os.makedirs(path, exist_ok=True)
+    except OSError:
+        pass
+    try:
+        if os.name == "nt":
+            subprocess.Popen(["explorer", path])
+        else:
+            subprocess.Popen(["xdg-open", path])
+    except Exception:
+        pass
+    return path
+
+
 # ---------------- 全局设置 ----------------
 SETTINGS_PATH = os.path.join(DATA_DIR, "settings.json")
 # 单次生成的硬顶，等于模型能承载的最大上下文
@@ -882,6 +919,10 @@ npm run build</pre>
             self._json(frontend_version())
             return
 
+        if u.path == "/api/paths":
+            self._json(paths_payload())
+            return
+
         if u.path.startswith("/api/sandbox/"):
             rest = u.path[len("/api/sandbox/"):]
             q = parse_qs(u.query)
@@ -937,6 +978,14 @@ npm run build</pre>
             if u.path == "/api/stop":
                 stop_model()
                 self._json({"ok": True})
+                return
+            if u.path == "/api/open-dir":
+                target = (self._body() or {}).get("target")
+                path = open_dir(target)
+                if not path:
+                    self._json({"error": "unknown target"}, 400)
+                    return
+                self._json({"ok": True, "path": path})
                 return
             if u.path == "/api/chat":
                 self._chat(self._body())

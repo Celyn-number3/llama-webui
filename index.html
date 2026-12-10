@@ -155,6 +155,25 @@
           <small>-1 不限；0 不思考；N 到量强制收尾进入正文。</small>
         </label>
       </div>
+      <div class="set-res">
+        <div class="set-res-head">资源与下载</div>
+        <div class="set-res-row">
+          <span class="set-res-k">llama-server</span>
+          <code id="pathServer">—</code>
+          <button id="openServer" class="mini" type="button">打开目录</button>
+        </div>
+        <div class="set-res-row">
+          <span class="set-res-k">模型目录</span>
+          <code id="pathModels">—</code>
+          <button id="openModels" class="mini" type="button">打开目录</button>
+        </div>
+        <div class="set-res-links">
+          <a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener noreferrer">llama.cpp 发布页 ↗</a>
+          <a href="https://huggingface.co/models?library=gguf&amp;sort=trending" target="_blank" rel="noopener noreferrer">GGUF · HuggingFace ↗</a>
+          <a href="https://modelscope.cn/models?search=gguf" target="_blank" rel="noopener noreferrer">GGUF · 魔搭 ↗</a>
+        </div>
+        <small class="set-res-tip">把 .gguf 放进模型目录；要自定义清单就把 models.example.json 复制成 models.json。</small>
+      </div>
       <div class="set-version">
         <span id="verText" class="set-version-txt">前端版本 —</span>
         <button id="verCheck">检查更新</button>

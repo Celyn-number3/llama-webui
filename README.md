@@ -132,6 +132,7 @@ export LLAMA_SERVER=/opt/llama.cpp/build/bin/llama-server
 - **系统提示词**：作为 `system` 消息放在每次请求最前面，留空则完全不发
 - **单次回答上限**：`max_tokens`，**包含思考过程**。范围 0~131072，0 表示不限
 - **思考预算**：`reasoning_budget`，-1 不限、0 不思考、N 表示思考满 N 个 token 后强制收尾进入正文
+- **资源与下载**：面板底部显示 `llama-server` 和模型目录的**真实路径**，可以一键在文件管理器里打开；旁边有 llama.cpp 发布页和 GGUF 模型站（HuggingFace / 魔搭）的入口，省得再去搜
 
 > 长思考模型容易把预算全用在思考上，正文一个字没有。撞上时气泡里会给出提示和「限制思考后重试」按钮，不用自己算参数。
 

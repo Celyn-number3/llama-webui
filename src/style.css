@@ -288,6 +288,20 @@
 .set-num input{width:100%;min-width:0;padding:7px 9px;font-size:13px;font-family:Consolas,monospace}
 .set-num em{font-style:normal;font-size:11.5px;color:#5e6878;flex:none}
 .set-field small{font-size:11px;color:#5e6878;line-height:1.5}
+.set-res{display:flex;flex-direction:column;gap:7px;padding-top:12px;border-top:1px solid var(--line)}
+.set-res-head{font-size:12.5px;color:#dbe3f0}
+.set-res-row{display:flex;align-items:center;gap:8px;font-size:11.5px}
+.set-res-k{width:86px;flex:none;color:#68738a}
+.set-res-row code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background:var(--code);border:1px solid var(--line);border-radius:5px;padding:3px 7px;
+  color:#9fb0c8;font-size:11px}
+.set-res-row code.missing{color:#f0a63a;border-color:#5a4620}
+.set-res-row .mini{padding:3px 9px;font-size:11px;border-radius:6px;flex:none}
+.set-res-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
+.set-res-links a{font-size:11.5px;color:#7fa4ff;text-decoration:none;
+  border:1px solid #2b3a58;background:#151d2b;border-radius:999px;padding:3px 10px}
+.set-res-links a:hover{background:#1b2438;border-color:#3a4f75}
+.set-res-tip{font-size:11px;color:#5e6878;line-height:1.55}
 .set-version{display:flex;align-items:center;gap:10px;padding-top:11px;margin-top:2px;
   border-top:1px solid var(--line);font-size:11.5px;color:#68738a}
 .set-version-txt{flex:1;min-width:0;font-family:Consolas,monospace;

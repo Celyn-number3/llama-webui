@@ -22,6 +22,8 @@ const els = {
   setEnabled:$('setEnabled'), setSave:$('setSave'), setCancel:$('setCancel'),
   setClose:$('setClose'), setStatus:$('setStatus'),
   setMaxTokens:$('setMaxTokens'), setReason:$('setReason'),
+  pathServer:$('pathServer'), pathModels:$('pathModels'),
+  openServer:$('openServer'), openModels:$('openModels'),
   verText:$('verText'), verCheck:$('verCheck'),
 };
 
@@ -328,7 +330,35 @@ function openSet(){
   els.setStatus.className = 'set-status';
   els.setModal.classList.add('open');
   checkVersion();
+  loadPaths();
   setTimeout(function(){ els.setPrompt.focus(); }, 60);
+}
+
+// 设置面板里的「资源与下载」：显示真实路径，能直接打开目录
+async function loadPaths(){
+  try{
+    const d = await (await fetch('/api/paths', {cache: 'no-store'})).json();
+    if (!d || d.error) return;
+    if (els.pathServer){
+      els.pathServer.textContent = d.server || '未找到';
+      els.pathServer.title = d.server || '';
+      els.pathServer.classList.toggle('missing', !d.server_exists);
+    }
+    if (els.pathModels){
+      els.pathModels.textContent = d.models_dir || '—';
+      els.pathModels.title = (d.models_dir || '') +
+        (d.models_json_exists ? '（正在使用 models.json）' : '');
+    }
+  }catch(e){ /* 拿不到就保持占位符 */ }
+}
+
+async function openDir(target){
+  try{
+    await fetch('/api/open-dir', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({target: target})
+    });
+  }catch(e){}
 }
 
 function closeSet(){
@@ -856,6 +886,8 @@ els.btnSet.onclick = openSet;
 els.setClose.onclick = closeSet;
 els.setCancel.onclick = closeSet;
 els.setSave.onclick = saveSet;
+if (els.openServer) els.openServer.onclick = function(){ openDir('server'); };
+if (els.openModels) els.openModels.onclick = function(){ openDir('models'); };
 els.verCheck.onclick = checkVersion;
 els.setModal.addEventListener('click', e => {
   if (e.target === els.setModal) closeSet();
